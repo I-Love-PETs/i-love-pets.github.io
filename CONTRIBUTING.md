@@ -2,6 +2,10 @@
 
 I ❤️ PETs is a practical field guide, not an awesome list.
 
+## Your first contribution
+
+Start with an issue labelled [good first issue](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). If none are open, a small content correction or a source for a claim marked **Needs evidence** is a useful start. Use the [issue forms](https://github.com/I-Love-PETs/i-love-pets.github.io/issues/new/choose) to describe your proposal, then open a focused PR and run the checks below. Follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Contribution Principles
 
 - Prefer explanation over link dumping.

@@ -1,0 +1,36 @@
+name: "Content correction"
+description: "Report an inaccurate, unclear, or broken part of the guide."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us improve a specific page.
+        Please use public or synthetic examples; do not include personal data, secrets, or confidential incident details.
+  - type: textarea
+    id: location
+    attributes:
+      label: "Page and passage"
+      description: "Link the page and heading, then quote the affected text or broken link."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What needs correcting?"
+      description: "Describe the error and how it affects a reader’s decision."
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: "Suggested correction"
+      description: "Propose replacement text or the expected link destination."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Supporting sources"
+      description: "If this is a factual correction, link evidence with its date and limits. For wording or broken links, explain the expected result."
+    validations:
+      required: false
