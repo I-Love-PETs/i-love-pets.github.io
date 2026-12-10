@@ -76,13 +76,12 @@ Check every diagram in a browser after changing the theme or renderer.
 
 ## Page-view analytics setup
 
-GoatCounter is disabled until `extra.goatcounter_endpoint` in `mkdocs.yml` is set.
-Sri must create the account at <https://www.goatcounter.com/signup> and supply the
-public counting URL from the site's settings, in the form
-`https://<site-code>.goatcounter.com/count`. This is a public URL, not an API key;
+`extra.goatcounter_endpoint` in `mkdocs.yml` is configured with the public counting
+URL supplied by Sri: `https://i-love-pets.goatcounter.com/count`.
+This is a public URL, not an API key;
 do not add account credentials or API tokens to the repository.
 
-After the URL is supplied, update that one setting on the analytics branch and
+When changing the URL, update that one setting on the analytics branch and
 rerun the checks above. Push, merge, and deployment still need Sri's approval for
 this task. Setting the value back to `""` removes the analytics snippet on the
 next build.
@@ -101,7 +100,7 @@ After Sri approves the merge and deployment, open two live pages with the networ
 panel visible: each should send one page-view request to the configured endpoint.
 Confirm both paths appear in the GoatCounter dashboard. Ad blockers can prevent
 these requests, so use a browser profile that allows GoatCounter for this check.
-Local checks cannot confirm dashboard receipt before an account exists.
+Local checks cannot confirm dashboard receipt before deployment.
 
 See GoatCounter's [setup guide](https://www.goatcounter.com/help/start) and
 [JavaScript API](https://www.goatcounter.com/help/js) for script settings.
