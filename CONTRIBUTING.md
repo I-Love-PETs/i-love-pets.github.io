@@ -74,6 +74,37 @@ before Material initializes diagrams. Do not also add a global script or a Merma
 plugin. Material’s fallback loader would otherwise fetch a different major version.
 Check every diagram in a browser after changing the theme or renderer.
 
+## Page-view analytics setup
+
+`extra.goatcounter_endpoint` in `mkdocs.yml` is configured with the public counting
+URL supplied by Sri: `https://i-love-pets.goatcounter.com/count`.
+This is a public URL, not an API key;
+do not add account credentials or API tokens to the repository.
+
+When changing the URL, update that one setting on the analytics branch and
+rerun the checks above. Push, merge, and deployment still need Sri's approval for
+this task. Setting the value back to `""` removes the analytics snippet on the
+next build.
+
+The template loads GoatCounter asynchronously only when the browser's origin
+matches `site_url`. Local and preview origins do not load the third-party script
+or send page views. Each full page navigation counts once; Material instant
+navigation is not enabled. The integration disables event tracking and sends only
+the pathname as the page path, leaving out query strings and fragments.
+
+To verify locally, build once with the setting empty and once with a temporary
+example counting URL, then inspect the home page and a nested page for the
+conditional loader. Keep example URLs out of commits. A local browser should make
+no requests to `gc.zgo.at` or `*.goatcounter.com`, even with a URL configured.
+After Sri approves the merge and deployment, open two live pages with the network
+panel visible: each should send one page-view request to the configured endpoint.
+Confirm both paths appear in the GoatCounter dashboard. Ad blockers can prevent
+these requests, so use a browser profile that allows GoatCounter for this check.
+Local checks cannot confirm dashboard receipt before deployment.
+
+See GoatCounter's [setup guide](https://www.goatcounter.com/help/start) and
+[JavaScript API](https://www.goatcounter.com/help/js) for script settings.
+
 ## v1.0 content and browser review
 
 Pattern and architecture pages require all six Decision framing fields, plus

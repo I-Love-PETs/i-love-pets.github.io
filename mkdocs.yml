@@ -59,6 +59,9 @@ plugins:
   - search
 
 extra:
+  # Public counting URL; account credentials must never be stored here.
+  # Empty means no analytics script is rendered. No API key is needed.
+  goatcounter_endpoint: "https://i-love-pets.goatcounter.com/count"
   mermaid_script: https://unpkg.com/mermaid@10.9.1/dist/mermaid.min.js
   social_image: assets/social-card.png
   social_image_alt: I Love PETs, a field guide to privacy-enhancing technologies

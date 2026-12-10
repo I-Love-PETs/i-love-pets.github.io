@@ -1,0 +1,18 @@
+{% if config.extra.goatcounter_endpoint %}
+  <script data-goatcounter-endpoint="{{ config.extra.goatcounter_endpoint | e }}">
+    (() => {
+      // Keep local development and preview hosts out of the production counts.
+      if (window.location.origin !== new URL({{ config.site_url | tojson }}).origin) return;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://gc.zgo.at/count.js";
+      script.dataset.goatcounter = document.currentScript.dataset.goatcounterEndpoint;
+      script.dataset.goatcounterSettings = JSON.stringify({
+        no_events: true,
+        path: window.location.pathname
+      });
+      document.head.appendChild(script);
+    })();
+  </script>
+{% endif %}
