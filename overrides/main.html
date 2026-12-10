@@ -36,6 +36,7 @@
 {% endblock %}
 
 {% block scripts %}
+  {% include "partials/goatcounter.html" %}
   {# Keep the existing Mermaid version. Load only on pages with diagrams and
      before Material's renderer, which otherwise fetches an unpinned version. #}
   {% if page and page.content | has_mermaid %}
