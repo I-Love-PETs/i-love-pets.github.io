@@ -10,8 +10,9 @@ Contributions should make the guide more useful for decisions. Prefer a small, s
 
 Browse the [open good first issues](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
 for a scoped first contribution. Read the issue's scope and acceptance criteria
-before starting. If the list is empty, a wording fix, broken-link repair, or
-source for a claim marked **Needs evidence** is still welcome.
+before starting. For a small first contribution, correct unclear wording, repair
+a broken link, or source a claim marked **Needs evidence**. The labelled list may
+be empty; the small fixes above are still welcome.
 
 ## Before You Add A Page
 

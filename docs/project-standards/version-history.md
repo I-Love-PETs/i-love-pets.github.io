@@ -5,7 +5,7 @@ description: "Explore the v1.1 contributor on-ramp, v1.0 decision framework, rel
 # Version History
 
 !!! info "Release status"
-    Status: v1.1 Open to Contributors release preparation; v1.0 decision framework retained.
+    Status: v1.1 Open to Contributors; v1.0 decision framework retained.
     Last updated: 2026-12-10
     Scope: contributor on-ramp, GitHub discoverability, shipped milestones, and explicit evidence follow-ups.
 
@@ -22,8 +22,8 @@ URLs, while opening clearer paths from the repository and site to focused work.
 | README front door | Explain the guide, link to reader paths, and show the PET Compass shortlist with an accessible screenshot. |
 | Code of conduct | Set expectations for respectful participation and explain how to report concerns. |
 | Issue and PR templates | Guide proposals, bug reports, and focused pull requests through the repository's contribution checks. |
-| First good-first issues | Offer scoped evidence, wording, linking, and tooling tasks through the [open good first issues](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), also linked from [Contributing](../contributing/index.md#pick-up-an-open-issue). |
-| GitHub discoverability | Add a clear repository description, topic tags, and a 1280×640 social-preview asset ready for a maintainer to upload. |
+| Good first issues | Offer scoped evidence, wording, linking, and tooling tasks through the [open good first issues](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22), also linked from [Contributing](../contributing/index.md#pick-up-an-open-issue). |
+| GitHub discoverability | Add a clear repository description, topic tags, and a 1280×640 social preview. |
 
 ## v1.0 definition of done
 
