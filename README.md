@@ -14,6 +14,8 @@ A practical guide for privacy engineers, platform engineers, and architects choo
 
 Start by deciding what the system may reveal and to whom. Then check the adversary, trust assumptions, leakage, and failure modes before committing to a design.
 
+[![PET Compass Fast Shortlist: six situations compared by primary PET, supporting PETs, and privacy traps to avoid.](docs/assets/readme/pet-compass-shortlist.png)](https://i-love-pets.github.io/pet-compass/choose-a-pet/#fast-shortlist)
+
 ## What This Project Helps You Answer
 
 - Which PET should I use for this data-sharing or privacy problem?
