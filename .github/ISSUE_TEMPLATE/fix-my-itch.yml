@@ -1,0 +1,57 @@
+name: "Fix My Itch proposal"
+description: "Propose a concrete research or engineering problem."
+title: "[Itch]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow the [Fix My Itch template](https://github.com/I-Love-PETs/i-love-pets.github.io/blob/main/docs/contributing/fix-my-itch-template.md).
+        Please use public or synthetic examples; do not include personal data, secrets, or confidential incident details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem and who feels the itch"
+      description: "Describe a concrete pain point, affected people, and why it matters."
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "Current workaround and its limits"
+      description: "What do people do now, and why is it insufficient?"
+    validations:
+      required: true
+  - type: textarea
+    id: prior-work
+    attributes:
+      label: "Prior work and remaining gap"
+      description: "Cite relevant work and dates. State what is still unsolved, assumptions and threat-model limits, and evidence levels; label unverified gaps Needs evidence."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: "What would good progress look like?"
+      description: "Define measurable success and a way to evaluate it."
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: "Difficulty"
+      description: "Choose an initial estimate."
+      options:
+        - "Good first research problem"
+        - "Medium"
+        - "Hard"
+        - "Moonshot"
+    validations:
+      required: true
+  - type: textarea
+    id: first-step
+    attributes:
+      label: "Good for and possible first contribution"
+      description: "Name suitable skills, related PETs, and a small realistic first step."
+    validations:
+      required: true

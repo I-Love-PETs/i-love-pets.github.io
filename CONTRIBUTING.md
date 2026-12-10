@@ -2,6 +2,10 @@
 
 I ❤️ PETs is a practical field guide, not an awesome list.
 
+## Your first contribution
+
+For a small first contribution, correct unclear wording, repair a broken link, or source a claim marked **Needs evidence**. You can also look for an issue labelled [good first issue](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22). The labelled list may be empty; the small fixes above are still welcome. Use the [issue forms](https://github.com/I-Love-PETs/i-love-pets.github.io/issues/new/choose) to describe your proposal, then open a focused PR and run the checks below. Follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Contribution Principles
 
 - Prefer explanation over link dumping.
@@ -48,7 +52,7 @@ Run the same checks CI runs on every pull request and before deployment:
 
 ```bash
 pip install -r requirements.txt
-pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md
+pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md CODE_OF_CONDUCT.md
 python3 -m unittest discover -s tests
 python3 scripts/check_internal_links.py
 python3 scripts/check_nav_coverage.py

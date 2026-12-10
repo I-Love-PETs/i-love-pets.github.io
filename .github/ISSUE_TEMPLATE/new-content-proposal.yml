@@ -1,0 +1,49 @@
+name: "Pattern, use case, or tool review proposal"
+description: "Propose practical decision guidance using the matching template."
+title: "[Proposal]: "
+labels: ["documentation", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the matching template: [pattern](https://github.com/I-Love-PETs/i-love-pets.github.io/blob/main/docs/contributing/pattern-template.md), [use case](https://github.com/I-Love-PETs/i-love-pets.github.io/blob/main/docs/contributing/use-case-template.md), or [tool review](https://github.com/I-Love-PETs/i-love-pets.github.io/blob/main/docs/contributing/tool-template.md).
+        Please use public or synthetic examples; do not include personal data, secrets, or confidential incident details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Contribution type"
+      description: "Choose the template you plan to follow."
+      options:
+        - "Pattern"
+        - "Use case"
+        - "Tool review"
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: "Reader and decision"
+      description: "Who needs this, what decision will it help them make, and how does it differ from existing pages?"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Proposed scope and template outline"
+      description: "Name the matching template and sketch the sections, candidate PETs, and practical next step or first benchmark."
+    validations:
+      required: true
+  - type: textarea
+    id: threat-model
+    attributes:
+      label: "Threat model and limits"
+      description: "Name protected assets, adversaries, allowed outputs, trust assumptions, leakage, failure modes, and when not to use the approach."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence and date"
+      description: "Link sources near the claim; give publication or access dates and explain relevance and limits. Label claims Measured, Deployment-backed, Literature-backed, Expert judgment, or Needs evidence."
+    validations:
+      required: true

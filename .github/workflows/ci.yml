@@ -26,7 +26,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check Markdown
-        run: pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md
+        run: pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md CODE_OF_CONDUCT.md
 
       - name: Test built-site validator
         run: python3 -m unittest discover -s tests

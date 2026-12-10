@@ -1,0 +1,38 @@
+name: "Evidence update"
+description: "Support or revise a claim marked Needs evidence."
+title: "[Evidence]: "
+labels: ["documentation", "needs evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the [claim register](https://i-love-pets.github.io/project-standards/claim-register/) and [evidence policy](https://i-love-pets.github.io/project-standards/evidence-policy/) to scope the update.
+        Please use public or synthetic examples; do not include personal data, secrets, or confidential incident details.
+  - type: textarea
+    id: claim
+    attributes:
+      label: "Claim and location"
+      description: "Link the page, heading, and claim-register entry if available. Quote the claim marked Needs evidence."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Evidence and date"
+      description: "Link sources near the claim; give publication or access dates and explain relevance and limits. Label claims Measured, Deployment-backed, Literature-backed, Expert judgment, or Needs evidence."
+    validations:
+      required: true
+  - type: textarea
+    id: assessment
+    attributes:
+      label: "What does the source establish?"
+      description: "State whether the source supports, narrows, or contradicts the claim, including workload, environment, adversary, and assumptions where relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: revision
+    attributes:
+      label: "Proposed wording and evidence level"
+      description: "Suggest revised text and an evidence level. Do not treat illustrative examples as measurements."
+    validations:
+      required: true
