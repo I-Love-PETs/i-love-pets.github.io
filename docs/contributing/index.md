@@ -6,6 +6,14 @@ title: "Contributing"
 
 Contributions should make the guide more useful for decisions. Prefer a small, specific improvement over a broad shallow page.
 
+## Pick up an open issue
+
+Browse the [open good first issues](https://github.com/I-Love-PETs/i-love-pets.github.io/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+for a scoped first contribution. Read the issue's scope and acceptance criteria
+before starting. For a small first contribution, correct unclear wording, repair
+a broken link, or source a claim marked **Needs evidence**. The labelled list may
+be empty; the small fixes above are still welcome.
+
 ## Before You Add A Page
 
 - Check whether an existing page should be improved instead.
