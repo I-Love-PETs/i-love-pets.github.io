@@ -1,5 +1,7 @@
 name: "Pattern, use case, or tool review proposal"
 description: "Propose practical decision guidance using the matching template."
+title: "[Proposal]: "
+labels: ["documentation", "enhancement"]
 body:
   - type: markdown
     attributes:

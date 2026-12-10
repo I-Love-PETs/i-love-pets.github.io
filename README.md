@@ -12,13 +12,7 @@ A practical guide for privacy engineers, platform engineers, and architects choo
 - [Walk through a decision: cross-bank fraud detection](https://i-love-pets.github.io/worked-decisions/cross-bank-fraud-detection/)
 - [Find an open problem in Fix My Itch](https://i-love-pets.github.io/fix-my-itch/)
 
-> **Screenshot coming soon:** a visual walkthrough of the guide will go here.
-
-<!-- Designer follow-up: replace this placeholder with the approved screenshot and descriptive alt text. -->
-
-[Read the I ❤️ PETs field guide](https://i-love-pets.github.io/) or [start with the PET chooser](https://i-love-pets.github.io/pet-compass/choose-a-pet/).
-
-I ❤️ PETs helps privacy engineers, platform engineers, and architects decide which privacy-enhancing technologies fit their system and when to rule them out. Start by deciding what the system may reveal and to whom. Then check the adversary, trust assumptions, leakage, and failure modes before committing to a design.
+Start by deciding what the system may reveal and to whom. Then check the adversary, trust assumptions, leakage, and failure modes before committing to a design.
 
 ## What This Project Helps You Answer
 
@@ -90,5 +84,7 @@ For the complete PR checks, see [Contributing](CONTRIBUTING.md#validate-before-o
 ### Deploy
 
 The site is designed for GitHub Pages. The deployment workflow builds the MkDocs site and publishes it through GitHub Actions.
+
+## Support the Guide
 
 If this guide helped you decide, a ⭐ helps others find it.

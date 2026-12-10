@@ -1,5 +1,7 @@
 name: "Evidence update"
 description: "Support or revise a claim marked Needs evidence."
+title: "[Evidence]: "
+labels: ["documentation", "needs evidence"]
 body:
   - type: markdown
     attributes:

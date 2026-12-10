@@ -1,5 +1,7 @@
 name: "Fix My Itch proposal"
 description: "Propose a concrete research or engineering problem."
+title: "[Itch]: "
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:

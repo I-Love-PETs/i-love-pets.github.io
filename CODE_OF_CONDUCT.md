@@ -1,4 +1,3 @@
-
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge
@@ -37,7 +36,12 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Report abusive, harassing, or otherwise unacceptable behavior through GitHub’s "Report content" or "Report abuse" option. Follow [GitHub’s instructions for reporting abuse or spam](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam), choosing "Report to repository admins" when available to reach the maintainers. Maintainers review reports they receive confidentially, promptly, and fairly.
+Report abusive, harassing, or otherwise unacceptable behavior privately:
+
+- **On GitHub**, choose **Report content → Report to repository admins**. This option is enabled for all users in this repository. See [GitHub’s instructions for reporting abuse or spam](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
+- **Off GitHub**, including events and social media, use the [private Code of Conduct reporting form](https://tally.so/r/BEXNk4). You can also use this form if GitHub’s reporting option is unavailable. Contact details are optional.
+
+Maintainers review reports confidentially, promptly, and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

@@ -1,36 +1,38 @@
-name: "Content correction"
-description: "Report an inaccurate, unclear, or broken part of the guide."
+name: "Content correction or site bug"
+description: "Report content errors, site bugs, CI failures, or accessibility problems."
+title: "[Correction]: "
+labels: ["bug", "documentation"]
 body:
   - type: markdown
     attributes:
       value: |
-        Help us improve a specific page.
+        Help us improve the guide, website, or build.
         Please use public or synthetic examples; do not include personal data, secrets, or confidential incident details.
   - type: textarea
     id: location
     attributes:
-      label: "Page and passage"
-      description: "Link the page and heading, then quote the affected text or broken link."
+      label: "Page, workflow, or affected area"
+      description: "Link the page, heading, or failed workflow. For site or accessibility bugs, include browser, device, and assistive technology where relevant."
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
       label: "What needs correcting?"
-      description: "Describe the error and how it affects a reader’s decision."
+      description: "Describe the error and its impact. For bugs, include steps to reproduce and actual behavior."
     validations:
       required: true
   - type: textarea
     id: correction
     attributes:
       label: "Suggested correction"
-      description: "Propose replacement text or the expected link destination."
+      description: "Describe the expected behavior, replacement text, or link destination."
     validations:
       required: true
   - type: textarea
     id: sources
     attributes:
       label: "Supporting sources"
-      description: "If this is a factual correction, link evidence with its date and limits. For wording or broken links, explain the expected result."
+      description: "If this is a factual correction, link evidence with its date and limits. For site, CI, or accessibility bugs, include relevant logs or screenshots with sensitive data removed."
     validations:
       required: false

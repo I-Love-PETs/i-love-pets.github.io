@@ -31,7 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check Markdown
-        run: pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md
+        run: pymarkdown --disable-rules '*' --enable-rules MD010,MD040,MD047 scan -r docs README.md CONTRIBUTING.md CODE_OF_CONDUCT.md
 
       - name: Check internal Markdown links
         run: python3 scripts/check_internal_links.py
