@@ -111,14 +111,21 @@
   }
 }
 
-/* Give primary reading paths room to wrap, with contrast in both palettes. */
+/* Keep the four homepage actions in two balanced rows. */
 .home-actions > p {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 0.6rem;
+  max-width: 28rem;
 }
 
 .md-typeset .home-actions .md-button {
+  display: grid;
+  place-items: center;
+  padding-inline: 0.6em;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: var(--md-typeset-color);
   border-color: currentColor;
 }
