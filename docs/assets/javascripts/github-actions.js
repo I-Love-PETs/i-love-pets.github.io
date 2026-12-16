@@ -20,11 +20,24 @@
 
     const actions = document.createElement("nav");
     actions.className = "github-actions";
-    actions.setAttribute("aria-label", "GitHub repository actions");
-    actions.append(
+    actions.setAttribute("aria-label", "GitHub project actions");
+
+    const sponsor = document.createElement("iframe");
+    sponsor.className = "github-actions__sponsor";
+    sponsor.src = "https://github.com/sponsors/hardlyhuman/button";
+    sponsor.title = "Sponsor I ❤️ PETs on GitHub";
+    sponsor.width = "114";
+    sponsor.height = "32";
+    sponsor.loading = "lazy";
+    sponsor.referrerPolicy = "no-referrer";
+
+    const repositoryActions = document.createElement("div");
+    repositoryActions.className = "github-actions__repository";
+    repositoryActions.append(
       makeButton("Star", repoUrl, "star"),
       makeButton("Fork", `${repoUrl}/fork`, "fork")
     );
+    actions.append(sponsor, repositoryActions);
 
     document.body.append(actions);
   }
