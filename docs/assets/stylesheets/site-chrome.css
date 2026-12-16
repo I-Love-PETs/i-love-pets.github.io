@@ -40,15 +40,37 @@
   opacity: 1 !important;
 }
 
-/* Persistent GitHub star/fork actions. */
+/* GitHub controls sit along the bottom edge on wide screens. */
 .github-actions {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
   z-index: 1001;
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.github-actions__sponsor,
+.github-actions__repository {
+  pointer-events: auto;
+}
+
+.github-actions__sponsor {
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.github-actions__repository {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-inline-start: auto;
 }
 
 .github-actions__button {
@@ -78,6 +100,7 @@
   transform: translateY(-0.05rem);
 }
 
+.github-actions__sponsor:focus-visible,
 .github-actions__button:focus-visible {
   outline: 0.1rem solid var(--md-accent-fg-color);
   outline-offset: 0.12rem;
@@ -89,20 +112,26 @@
   line-height: 1;
 }
 
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    /* Reserve space beneath the sidebar links for the 32px Sponsor button. */
+    border-block-end: calc(32px + 0.5rem) solid transparent;
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  .github-actions {
+    position: static;
+    flex-wrap: wrap;
+    padding: 0.75rem;
+    background: var(--md-default-bg-color);
+  }
+}
+
 @media screen and (max-width: 44.984375em) {
   .md-tabs,
   .md-tabs[data-md-state="hidden"] {
     display: none;
-  }
-
-  .github-actions {
-    /* Repository actions must not cover reading content or navigation on phones. */
-    position: static;
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: center;
-    padding: 0.75rem;
-    background: var(--md-default-bg-color);
   }
 
   .github-actions__button {
