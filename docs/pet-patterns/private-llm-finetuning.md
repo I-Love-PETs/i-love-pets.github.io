@@ -48,7 +48,7 @@ Private LLM fine-tuning adapts a model using sensitive data while reducing expos
 | Data can centralize in a controlled environment | Centralized fine-tuning with minimization and audits | Concentrated data and model-release risk |
 | Data stays at organizations | Federated fine-tuning | Update leakage, non-IID data, local operations |
 | Formal record-level guarantee is required | DP fine-tuning or DP adapters | Utility loss and budget accounting |
-| Hardware trust is acceptable | TEE-based training or adapter tuning | Attestation, side channels, logs |
+| Hardware trust is acceptable and data can reach the verified runtime securely | TEE-based training or adapter tuning | Attestation and endpoint or recipient binding, side channels, logs |
 | Raw examples are too risky | Redaction or synthetic data plus evaluation | Weak privacy guarantees and lost utility |
 
 ## Threat Model
@@ -116,6 +116,7 @@ High. Private fine-tuning touches data governance, ML training, privacy accounti
 - What data is excluded before training?
 - What privacy unit and budget apply if DP is used?
 - Are checkpoints, logs, and experiment artifacts covered?
+- For remote TEE training, is sensitive training data or key release gated on verified attestation and the [approved receiving runtime](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding)?
 - Are memorization and extraction tests run before release?
 - Who can access the tuned model, adapter, or weights?
 - What outputs are blocked or reviewed?

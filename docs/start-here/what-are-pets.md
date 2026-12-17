@@ -73,6 +73,6 @@ Weak claim:
 
 Better claim:
 
-> This RAG system runs prompt assembly and model execution in an attested TEE, reducing exposure of prompts and retrieved snippets to the cloud operator. It still relies on correct document permissions, log minimization, side-channel assumptions, and output review.
+> This RAG system runs prompt assembly and model execution in an attested TEE. It reduces exposure of prompts and retrieved snippets to the cloud operator if senders verify the protected path to the approved runtime and the operator cannot see plaintext elsewhere. It also relies on correct document permissions, log minimization, side-channel assumptions, and output review. See [attestation and channel binding](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding).
 
 The better claim names the protected assets, adversary, assumptions, and remaining leakage paths. That is the altitude this guide aims for.
