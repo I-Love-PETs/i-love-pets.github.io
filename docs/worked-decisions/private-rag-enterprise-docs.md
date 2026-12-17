@@ -5,7 +5,7 @@
 !!! info "Review status"
     Last reviewed: 2026-06-10
     Evidence level: Expert judgment
-    Snapshot scope: A worked reasoning example. Figures are illustrative and labeled. Validate retrieval precision, authorization correctness, and leakage rates on your real corpus before rollout.
+    Snapshot scope: A worked reasoning example. Figures are illustrative and labeled. Validate retrieval precision, authorization correctness, and leakage rates on your real corpus before rollout. Remote attestation and protected endpoint guidance reviewed 2026-12-17.
 
 An enterprise wants employees to ask natural-language questions over a body of confidential documents — contracts, HR files, legal memos, security reviews — using retrieval-augmented generation. The instinct is to ask "how do we keep the model from seeing the data." That instinct is half wrong. In RAG, the model is rarely the biggest leak. The leaks are in *retrieval* (surfacing documents a user should not see), *prompts and logs* (sensitive text retained), and *answers* (the model quoting restricted content to the wrong person).
 

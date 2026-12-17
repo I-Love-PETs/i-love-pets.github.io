@@ -5,7 +5,7 @@
 !!! info "Review status"
     Last reviewed: 2026-06-10
     Evidence level: Expert judgment
-    Snapshot scope: A worked reasoning example. Figures are illustrative and labeled. Validate latency, accuracy loss, operator support, and attestation on the real model before committing.
+    Snapshot scope: A worked reasoning example. Figures are illustrative and labeled. Validate latency, accuracy loss, operator support, and attestation on the real model before committing. Remote attestation and protected endpoint guidance reviewed 2026-12-17.
 
 A provider wants to offer model inference as a service while *not* seeing the client's input — think a health-screening classifier, a fraud-scoring API, or a sensitive document classifier. The client's input is the protected asset. The naive framing is "use the most cryptographically pure option." The realistic framing weighs how broad the model is, how much latency the use case tolerates, and whether hardware trust is acceptable.
 
