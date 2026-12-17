@@ -84,7 +84,7 @@ Primary recommendation: **PSI** when parties may learn the agreed overlap. If th
 | Is hardware trust acceptable? | TEE confidential inference | [Homomorphic encryption](../start-here/glossary.md#homomorphic-encryption) or local inference |
 | Does the model fit HE constraints? | Benchmark HE end to end | Redesign the model, use a TEE, or run locally |
 | Can the output reveal sensitive facts? | Add output controls, rate limits, and review | Continue |
-| Can clients verify attestation? | Continue with TEE design | Do not rely on confidential inference claims |
+| Can clients verify fresh attestation and the [connection to the approved runtime](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding) before sending sensitive inputs? | Continue with TEE design | Do not rely on confidential inference claims |
 
 Primary recommendation: **TEE first for broad model support** when hardware trust is acceptable; **HE only after model-fit and latency benchmarking**.
 
@@ -93,8 +93,8 @@ Primary recommendation: **TEE first for broad model support** when hardware trus
 | Alternative PETs | Client-side inference, MPC for multi-party scoring, standard hosted inference when sensitivity is low. |
 | Why | The service should not observe plaintext inputs or runtime data outside the chosen trust boundary. |
 | Tradeoffs | TEEs are practical but depend on attestation and hardware trust; HE avoids trusting a plaintext runtime for input confidentiality; model support and latency require workload measurements. |
-| Failure modes | Output leakage, plaintext logs, unverified attestation, unsupported HE operators, key mishandling. |
-| Operational considerations | Key lifecycle, attestation verification, p95/p99 latency, model updates, support/debugging boundaries. |
+| Failure modes | Output leakage, plaintext logs, unverified or misbound attestation, unsupported HE operators, key mishandling. |
+| Operational considerations | Key lifecycle, attestation and endpoint-binding checks, p95/p99 latency, model updates, support/debugging boundaries. |
 
 ### If the output is a data-like artifact
 
@@ -154,7 +154,7 @@ Path through the ladders:
 
 1. Output is an inference result.
 2. The service should not see plaintext inputs.
-3. Hardware trust is acceptable only if customers can verify attestation.
+3. Hardware trust is acceptable for this scenario only if customers can also verify the attested endpoint and connection.
 4. If the model is large or latency-sensitive, start with TEE confidential inference.
 5. If hardware trust is unacceptable and the model is HE-friendly, benchmark HE.
 
@@ -163,7 +163,7 @@ Recommended shortlist: **TEE first for broad model support; HE only after model-
 What can go wrong:
 
 - The output reveals the sensitive attribute the input protection was meant to hide.
-- Attestation is not integrated into the client workflow.
+- Attestation or receiving-endpoint verification is missing from the client workflow.
 - HE operator constraints force a model that is not useful.
 - Logs capture plaintext prompts or decrypted outputs.
 

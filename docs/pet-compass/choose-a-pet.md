@@ -86,8 +86,8 @@ These scores are **directional heuristics**: 1 is weak or expensive, 5 is strong
 | Alternative PETs | Ordinary RAG with governance if all components are inside one trusted boundary; segmented search or redaction workflow if the problem is document permissions; HE only for narrow inference steps, not full RAG. |
 | Why | The main exposure is not only model inference; it is retrieval context, prompts, embeddings, logs, generated answers, and overbroad authorization. |
 | Tradeoffs | TEEs can reduce runtime exposure but add attestation, hardware trust, deployment complexity, and side-channel assumptions. Retrieval policy still carries most of the privacy load. |
-| Failure modes | The system retrieves documents the user should not see, logs sensitive prompts, quotes restricted content in answers, or relies on attestation nobody verifies. |
-| Operational considerations | Test per-document authorization, provenance, prompt/log retention, enclave image updates, attestation verification, support access, and incident response. |
+| Failure modes | The system retrieves documents the user should not see, logs sensitive prompts, quotes restricted content in answers, or sends prompts to a session that has not been verified as reaching the approved runtime. |
+| Operational considerations | Test per-document authorization, provenance, prompt/log retention, enclave image updates, [attestation and endpoint-binding checks](../benchmarks/privacy.md#runtime-attestation-tests), support access, and incident response. |
 | What to measure | Retrieval precision, authorization failures, prompt/log retention, answer leakage rate, attestation coverage, incident response path. |
 
 *(Evidence: Needs evidence, 2026-06-10 — this guide does not yet cite a benchmark covering the full leakage surface of private RAG (retrieval, prompt, log, output). The "What can go wrong" guidance is expert judgment based on known attack surfaces; a measured evaluation for each channel is an open backlog item.)*
@@ -126,8 +126,8 @@ These scores are **directional heuristics**: 1 is weak or expensive, 5 is strong
 | Alternative PETs | Client-side inference if the model can run locally; standard hosted inference with contractual and security controls if the input sensitivity does not justify PET overhead. |
 | Why | HE keeps inputs encrypted during computation, while TEEs can support broader workloads under hardware trust assumptions. |
 | Tradeoffs | HE has operator, model-design, ciphertext-size, and latency constraints. TEEs are faster and broader but require hardware trust, attestation, and side-channel review. |
-| Failure modes | HE latency is unacceptable; model layers are unsupported; TEE attestation is not checked; outputs leak sensitive attributes; keys are mishandled; logs capture plaintext. |
-| Operational considerations | Own key lifecycle, attestation verification, model update workflow, p95 latency benchmark, output policy, and support/debugging boundaries. |
+| Failure modes | HE latency is unacceptable, model layers are unsupported, TEE attestation is skipped or misbound, outputs leak sensitive attributes, keys are mishandled, or logs capture plaintext. |
+| Operational considerations | Own key lifecycle, [attestation and endpoint verification](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding), model update workflow, p95 latency benchmark, output policy, and support/debugging boundaries. |
 | What to measure | End-to-end latency, ciphertext size, accuracy loss, supported operators, attestation verification, output leakage. |
 
 *(Evidence: Expert judgment, 2026-06-10 — Compare operator support, network overhead, and end-to-end latency on the actual model. Scheme-specific results such as [Chillotti et al. on TFHE](https://tfhe.github.io/tfhe/) do not rank HE, TEE, or client-side inference on this workload.)*

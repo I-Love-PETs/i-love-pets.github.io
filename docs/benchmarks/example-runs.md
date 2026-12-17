@@ -66,7 +66,7 @@ A bank scores loan applications using a gradient-boosted tree model. The applica
 | Model weights | Check whether the protocol hides model details from the decrypting client and what the scores reveal | Keep weights in the runtime and test what repeated scores reveal |
 | Accuracy | Compare the adapted model and ciphertext computation with plaintext | Compare the exact workload and image used in the TEE with plaintext |
 | Cost | Measure latency, throughput, ciphertext size, and key-management effort | Measure the same workload, including attestation and memory pressure |
-| Operations | Test key rotation, rejected requests, and decryption failures | Test failed attestation, upgrades, key release, and what the host can see |
+| Operations | Test key rotation, rejected requests, and decryption failures | Test failed and misbound attestation, upgrades, resumption, key release, and what the host can see |
 
 ### Tradeoffs
 
@@ -83,7 +83,7 @@ The HE confidentiality claim depends on computational assumptions, parameters, a
 ### Failure Modes
 
 - **HE parameter mismatch**: choosing CKKS noise budget or polynomial degree incorrectly produces silently wrong scores rather than errors.
-- **TEE attestation not verified by client**: if clients skip verification, they cannot establish that they are sending data to the approved workload.
+- **TEE attestation or endpoint binding not verified by client**: a genuine report can be accepted for the wrong connection. Run the [runtime attestation tests](privacy.md#runtime-attestation-tests) and withhold sensitive inputs on failure.
 - **Model extraction via repeated HE queries**: encrypted inputs do not limit what a client can infer from repeated predictions.
 - **Enclave memory limits**: measure the performance cost of memory pressure. Check how the chosen platform protects paging and whether guest swap, logs, or crash dumps leave the protected boundary. The presence of paging alone does not establish plaintext exposure.
 

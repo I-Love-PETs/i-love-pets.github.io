@@ -43,7 +43,7 @@ A tool belongs here only when the evaluation helps a reader decide whether the t
 | DP library | Privacy accounting and utility curve for a specific release |
 | MPC framework | Private aggregate or join with parties, rounds, bandwidth, and dropout behavior |
 | HE inference tool | End-to-end latency, ciphertext size, supported operators, and accuracy loss |
-| TEE platform | Attestation verification, log review, side-channel assumptions, and failure behavior |
+| TEE platform | [Attestation and endpoint/recipient binding tests](../benchmarks/privacy.md#runtime-attestation-tests), log review, side-channel assumptions, and fail-closed behavior |
 | Synthetic data tool | Memorization tests, downstream utility, DP parameters if claimed |
 | Clean-room platform | Query controls, minimum thresholds, output review, repeated-query tests |
 
@@ -53,6 +53,7 @@ A tool belongs here only when the evaluation helps a reader decide whether the t
 - The threat model is missing or only appears in a paper, not product documentation.
 - Benchmarks omit hardware, data shape, parameter settings, or failed cases.
 - The tool requires plaintext logs, support bundles, or debugging paths that violate the claim.
+- The tool accepts attestation but cannot demonstrate that the sensitive connection or key release reaches the approved environment.
 - The tool is recommended for a page even though it only supports a different workload.
 - The review lists features but never says when not to use the tool.
 
