@@ -12,7 +12,7 @@ description: "Private Inference: protected assets, adversaries, allowed outputs,
 | Adversary | Model service or infrastructure operator, with distinct trust assumptions for HE, [MPC](../start-here/glossary.md#mpc), TEEs, and local execution. |
 | Allowed output | Predictions for authorized recipients; specify who decrypts or otherwise sees the result. See [allowed output](../start-here/glossary.md#allowed-output). |
 | Leakage surface | Outputs, confidence scores, repeated queries, traffic metadata, runtime logs, and client storage. See [leakage](../start-here/glossary.md#leakage). |
-| Assumptions | HE keys stay with approved key holders; MPC uses the stated corruption model; TEEs require verified attestation; clients remain trusted. |
+| Assumptions | HE keys stay with approved key holders. MPC uses the stated corruption model. TEEs require verified attestation bound to the receiving endpoint and session. Clients remain trusted. |
 | Non-goals | Automatic model secrecy, output privacy, correct computation by a malicious service, or protection of compromised clients. |
 
 --8<-- "decision-guidance.md"
@@ -44,7 +44,7 @@ A fraud model provider wants banks to send transaction features for scoring with
 | Option | Flow | Best fit |
 | --- | --- | --- |
 | HE inference | Client encrypts input, service evaluates on ciphertext, client decrypts output | Narrow models, strict no-plaintext-input requirement |
-| TEE inference | Client verifies attestation, sends plaintext into confidential runtime, runtime scores model | Broader models, lower latency, hardware trust acceptable |
+| TEE inference | Client verifies fresh evidence and the [channel to the approved runtime](confidential-inference.md#remote-attestation-and-channel-binding) before sending inputs for scoring | Broader models, lower latency, hardware trust acceptable |
 | Client-side inference | Provider ships model or adapter to client environment | Small models, strong input privacy, manageable IP exposure |
 | Governed hosted inference | Client sends plaintext under contract and controls | Lower-sensitivity inputs or high operational constraints |
 
@@ -61,7 +61,7 @@ A fraud model provider wants banks to send transaction features for scoring with
 ## Privacy Properties
 
 - HE can keep inputs encrypted during computation. *(Evidence: Literature-backed, 2026-06-10 — Source quality: Primary / official. The [Homomorphic Encryption Security Standard](https://homomorphicencryption.org/standard/), 2018, describes scheme-specific security and parameters. The deployment also needs correct key handling and implementation.)*
-- TEEs can restrict plaintext exposure to an attested runtime.
+- TEEs can restrict plaintext exposure to an approved runtime when the client verifies the attestation and its association with the receiving channel, under the stated hardware and software trust assumptions.
 - Client-side inference keeps inputs local but exposes more model material.
 - Output controls can reduce leakage from returned predictions.
 
@@ -99,7 +99,7 @@ Medium to high. HE is often harder to debug and optimize. TEEs are easier for mo
 
 - HE latency makes the product unusable.
 - A model layer is unsupported or approximated badly.
-- Attestation is optional or ignored by clients.
+- Attestation is optional, stale, accepted for the wrong endpoint or session, or bypassed when a connection resumes.
 - Logs capture plaintext inputs or outputs.
 - Confidence scores allow repeated-query inference.
 - The provider protects inputs but leaks sensitive predictions to the wrong user.
@@ -111,7 +111,7 @@ Medium to high. HE is often harder to debug and optimize. TEEs are easier for mo
 - Are model layers compatible with the PET?
 - What is p50/p95/p99 latency including encryption and transfer?
 - How are keys generated, stored, rotated, and revoked? Can callbacks, telemetry, or errors disclose information about client decryption to the evaluator?
-- Does the client verify attestation on every relevant deployment version?
+- Does the client verify the approved workload, freshness, and session and endpoint binding before sending data? Do rejected and resumed connections follow the [attestation guidance](confidential-inference.md#remote-attestation-and-channel-binding)?
 - Are repeated queries and model extraction monitored?
 
 ## Open Research Problems

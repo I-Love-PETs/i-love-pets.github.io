@@ -12,7 +12,7 @@ description: "Federated RAG: protected assets, adversaries, allowed outputs, lea
 | Adversary | Unauthorized users, curious coordinators, retriever owners, and runtime operators according to the selected boundary. |
 | Allowed output | Answers and citations derived only from content authorized for the requesting user. See [allowed output](../start-here/glossary.md#allowed-output). |
 | Leakage surface | Embeddings, retrieval requests, snippets, document existence, answers, citations, and logs. See [leakage](../start-here/glossary.md#leakage). |
-| Assumptions | Owners enforce current permissions; any confidential runtime has verified attestation; output and retention policies are enforced. |
+| Assumptions | Owners enforce current permissions; senders verify attestation and the protected connection to any confidential runtime; output and retention policies are enforced. |
 | Non-goals | Complete prompt-injection defense, factual correctness, or confidentiality from components deliberately given plaintext. |
 
 --8<-- "decision-guidance.md"
@@ -38,7 +38,7 @@ Federated RAG answers questions across distributed or separately controlled know
 - Do not use federated RAG if ordinary access control and one repository solve the problem.
 - Do not use it when document owners cannot agree on metadata, permissions, or retention.
 - Do not claim privacy from decentralization alone.
-- Do not add TEEs if the main failure is overbroad authorization.
+- Do not add TEEs if the main failure is overbroad authorization or if senders cannot verify the protected connection to the runtime.
 - Do not expose citations that reveal restricted document existence to unauthorized users.
 
 ## Architecture
@@ -64,7 +64,7 @@ Federated RAG answers questions across distributed or separately controlled know
 
 - Documents can remain with their owners.
 - Retrieval can be scoped by identity, purpose, and policy.
-- TEEs can reduce exposure of prompts and assembled context to the runtime operator.
+- TEEs can reduce exposure of prompts and assembled context to the runtime operator when senders verify the [attested endpoint and channel](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding) and protect data outside it.
 - Redaction and output policy can reduce answer leakage.
 - Provenance can make access decisions inspectable.
 
@@ -105,6 +105,7 @@ High. The hardest work is usually not model serving; it is permission modeling, 
 - Retrieval crosses a trust boundary the answer policy cannot fix.
 - A user learns that a restricted document exists through a citation.
 - Prompts and snippets are stored in plaintext logs.
+- An untrusted gateway sees plaintext, or evidence is accepted without authenticating the receiving runtime.
 - Prompt injection causes the model to ignore access policy.
 - One repository returns broad snippets because local ranking is poor.
 - Embeddings retain deleted or restricted content.
@@ -112,6 +113,7 @@ High. The hardest work is usually not model serving; it is permission modeling, 
 ## Evaluation Checklist
 
 - Are document owners and trust boundaries named?
+- If using a TEE, do senders withhold sensitive data until attestation and endpoint checks succeed?
 - Can the system prove which policy allowed each snippet?
 - Are denied retrievals tested?
 - Do logs exclude prompts and snippets unless explicitly allowed?
