@@ -14,7 +14,7 @@ The result the system is intentionally allowed to reveal, to specified recipient
 
 ## Attestation
 
-Evidence that code is running in an expected trusted execution environment with expected configuration. Attestation is useful only if a relying party verifies it.
+A process for evaluating evidence about a trusted execution environment, such as its workload measurements and configuration. A verifier assesses the evidence against a policy, and the relying party uses the result to make a trust decision. Freshness limits how old the evidence or result may be. Channel binding links that evidence to the relevant secure connection. For remote confidential computing, also verify that the connection reaches the approved endpoint before releasing sensitive information. See [RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.html) and [remote attestation and channel binding](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding).
 
 ## Clean room
 
