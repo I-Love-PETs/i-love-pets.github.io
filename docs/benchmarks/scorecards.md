@@ -7,7 +7,7 @@
 
     Source quality: Unsourced / illustrative
 
-    Snapshot scope: Editorial measurement guidance. Validate the method and acceptance thresholds for your workload; examples are illustrative.
+    Snapshot scope: Editorial measurement guidance. Validate the method and acceptance thresholds for your workload. Examples are illustrative. TEE verification guidance reviewed 2026-12-17.
 
 These scorecards are starting templates. A good benchmark should make a team more willing to reject the wrong PET, not only more confident in the chosen one.
 
@@ -18,7 +18,7 @@ These scorecards are starting templates. A good benchmark should make a team mor
 
 | Category | What to measure | Good evidence looks like |
 | --- | --- | --- |
-| Privacy claim | Prompts, retrieved snippets, embeddings, logs, citations, and answers | Tests for unauthorized retrieval, prompt logging, answer leakage, and citation leakage |
+| Privacy claim | Prompts, retrieved snippets, embeddings, logs, citations, and answers | Tests for unauthorized retrieval, prompt logging, answer leakage, citation leakage, and [runtime attestation](privacy.md#runtime-attestation-tests) if using a TEE |
 | Utility | Answer quality under access constraints | Accuracy and citation quality by role, with denied-access cases |
 | Cost | Retrieval latency, confidential runtime overhead, review time | p50/p95/p99 latency, cloud cost, log-review burden |
 | Robustness | Prompt injection, stale permissions, deleted documents | Attack fixtures and regression tests |
@@ -36,15 +36,15 @@ These scorecards are starting templates. A good benchmark should make a team mor
 
 | Category | What to measure | Good evidence looks like |
 | --- | --- | --- |
-| Privacy claim | Client input exposure to model provider and platform operator | HE parameter review or TEE attestation verification |
+| Privacy claim | Client input exposure to model provider and platform operator | HE parameter review or [TEE attestation and endpoint-binding tests](privacy.md#runtime-attestation-tests) |
 | Utility | Accuracy after quantization, approximation, or model redesign | Comparison with plaintext baseline |
 | Cost | End-to-end latency, ciphertext size, throughput, cloud cost | p50/p95/p99 including encryption, transfer, and decryption |
 | Robustness | Repeated-query leakage, model extraction, key mishandling | Abuse tests and key-management review |
-| Operations | Client SDK integration and failure behavior | Clear behavior when attestation, keys, or decryption fail |
+| Operations | Client SDK integration and failure behavior | Fail-closed behavior when attestation, endpoint binding, keys, or decryption fail |
 
 ### Decision Rule
 
-Use **HE** only when the model fits supported operators and latency is acceptable. Use **TEE confidential inference** when model flexibility matters and hardware trust is acceptable.
+Use **HE** only when the model fits supported operators and latency is acceptable. Use **TEE confidential inference** when model flexibility matters, hardware trust is acceptable, and the client can verify the protected connection to the approved runtime before releasing sensitive data.
 
 ## Cross-Silo FL Scorecard
 

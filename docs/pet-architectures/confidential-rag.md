@@ -124,4 +124,4 @@ Cross-tenant retrieval, leaked prompts, overbroad snippets, plaintext logs, stal
 - Are prompt injection fixtures included?
 - Do logs exclude prompts, snippets, and sensitive answers?
 - Can every sender relying on the TEE verify the approved endpoint and session before sending sensitive data?
-- Do missing, expired, or mismatched attestation and unverified resumed connections fail closed under the [attestation guidance](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding)?
+- Do missing, expired, or mismatched attestation and unverified resumed connections fail closed under the [verification test cases](../benchmarks/privacy.md#runtime-attestation-tests)?

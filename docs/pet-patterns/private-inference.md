@@ -111,7 +111,7 @@ Medium to high. HE is often harder to debug and optimize. TEEs are easier for mo
 - Are model layers compatible with the PET?
 - What is p50/p95/p99 latency including encryption and transfer?
 - How are keys generated, stored, rotated, and revoked? Can callbacks, telemetry, or errors disclose information about client decryption to the evaluator?
-- Does the client verify the approved workload, freshness, and session and endpoint binding before sending data? Do rejected and resumed connections follow the [attestation guidance](confidential-inference.md#remote-attestation-and-channel-binding)?
+- Does the client verify the approved workload, freshness, and session and endpoint binding before sending data? Do rejected and resumed connections follow the [verification test cases](../benchmarks/privacy.md#runtime-attestation-tests)?
 - Are repeated queries and model extraction monitored?
 
 ## Open Research Problems
