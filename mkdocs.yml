@@ -131,6 +131,7 @@ nav:
       - Confidential Inference: pet-patterns/confidential-inference.md
       - Federated RAG: pet-patterns/federated-rag.md
       - Private LLM Fine-Tuning: pet-patterns/private-llm-finetuning.md
+      - Zero-Knowledge Proofs: pet-patterns/zero-knowledge-proofs.md
   - Choose:
       - PET Compass:
           - Overview: pet-compass/index.md
