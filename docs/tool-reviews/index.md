@@ -52,6 +52,7 @@ One representative per PET family:
 | Differential privacy (DP) | OpenDP | [opendp.md](opendp.md) | [FL + differential privacy](../pet-architectures/fl-differential-privacy.md) |
 | Homomorphic encryption (HE) | Microsoft SEAL | [microsoft-seal.md](microsoft-seal.md) | [HE private inference API](../pet-architectures/he-private-inference-api.md) |
 | Confidential computing (TEE) | AWS Nitro Enclaves | [confidential-computing-platform.md](confidential-computing-platform.md) | [Confidential RAG](../pet-architectures/confidential-rag.md) |
+| Zero-knowledge proofs | Longfellow ZK | [longfellow-zk.md](longfellow-zk.md) | [PET patterns](../pet-patterns/index.md) |
 
 ## Contributing a review
 

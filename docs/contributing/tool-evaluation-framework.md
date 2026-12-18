@@ -46,6 +46,7 @@ A tool belongs here only when the evaluation helps a reader decide whether the t
 | TEE platform | Attestation verification, log review, side-channel assumptions, and failure behavior |
 | Synthetic data tool | Memorization tests, downstream utility, DP parameters if claimed |
 | Clean-room platform | Query controls, minimum thresholds, output review, repeated-query tests |
+| ZK proof library | Synthetic age-threshold credential: cold/warm proving time and peak memory on a minimum-spec phone and laptop, proof size, verification time, supported attribute counts, circuit identity, invalid-input tests and profile compatibility |
 
 ## Red Flags
 
