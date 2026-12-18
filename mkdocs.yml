@@ -147,6 +147,7 @@ nav:
           - Synthetic Dataset Release: worked-decisions/synthetic-dataset-release.md
           - Private Model Inference: worked-decisions/private-model-inference.md
           - Public-Sector Statistics Release: worked-decisions/public-sector-statistics-release.md
+          - Online Age Verification: worked-decisions/online-age-verification.md
       - Use Cases:
           - Overview: use-cases/index.md
           - Healthcare: use-cases/healthcare.md
