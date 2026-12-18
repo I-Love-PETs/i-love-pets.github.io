@@ -14,7 +14,8 @@ Use this taxonomy to understand PET families. Use [PET Compass](../pet-compass/i
 | PSI | Nonmatching set elements | Match set or count | Repeated-query governance |
 | Synthetic data | Raw data release | Generated artifact | Memorization and utility review |
 | Clean rooms | Direct dataset access | Approved query outputs | Platform and policy trust |
-| ZKPs | Private witness | Verified statement | Circuit and proof engineering |
+| ZKPs | Private witness | Verified statement and public inputs | Circuit and proof engineering |
+| Selective-disclosure credentials | Undisclosed attributes | Chosen claims plus format-dependent correlation handles | Issuer trust, wallet and status operations |
 
 ## Federated Learning
 
@@ -122,7 +123,11 @@ Use this taxonomy to understand PET families. Use [PET Compass](../pet-compass/i
 
 **Weaknesses:** Circuit design, proving cost, setup assumptions, and developer experience.
 
-**Common misconception:** ZKPs prove statements; they do not decide whether the statement is the right privacy policy.
+**Common misconception:** ZKPs prove statements; they do not decide whether the statement is the right privacy policy. Zero knowledge does not imply a small proof, fast proving, or anonymous network access.
+
+Selective-disclosure credentials address a related choice: disclose only needed authenticated claims. Salted-hash disclosure and proofs that hide a signature have different linkability properties. Review [selective disclosure](glossary.md#selective-disclosure), [holder binding](glossary.md#holder-binding), and the adversary covered by [unlinkability](glossary.md#unlinkability).
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [RFC 9901 §10.1](https://www.rfc-editor.org/rfc/rfc9901.html), Final, November 2025; [ZKProof Community Reference v0.3](https://docs.zkproof.org/reference.pdf), Draft, 17 July 2022. The comparison is about stated mechanisms, not a universal performance ranking.)*
 
 ## Selected References
 
