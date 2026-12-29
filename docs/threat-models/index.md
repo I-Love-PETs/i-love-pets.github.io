@@ -38,6 +38,7 @@ A useful threat model states:
 | Participants can submit bad inputs | [Malicious adversary](malicious-adversary.md) | Honest-but-curious assumptions do not cover poisoning or selective aborts. |
 | Metadata is observable | [Side channels](side-channels.md) | Timing, cohort size, and error paths can reveal participation or attributes. |
 | Membership is sensitive | [Membership inference](membership-inference.md) | A model or synthetic dataset may leak inclusion even without exposing full records. |
+| Presentations can be correlated | [Linkability](linkability.md) | Reused artifacts, issuer logs and status checks can connect otherwise minimal disclosures. |
 
 ## Practical Output
 

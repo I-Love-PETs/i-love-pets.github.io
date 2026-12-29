@@ -168,6 +168,7 @@ nav:
           - Honest-But-Curious: threat-models/honest-but-curious.md
           - Malicious Adversary: threat-models/malicious-adversary.md
           - Collusion: threat-models/collusion.md
+          - Linkability and Correlation: threat-models/linkability.md
           - Inference Attacks: threat-models/inference-attacks.md
           - Membership Inference: threat-models/membership-inference.md
           - Side Channels: threat-models/side-channels.md

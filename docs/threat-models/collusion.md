@@ -30,3 +30,4 @@ that threshold realistic.
 | MPC | Which compute parties can share views before inputs are exposed? |
 | Clean room | Can the platform operator and analyst combine logs, query history, and outputs? |
 | Confidential computing | Can the cloud operator, workload owner, and attestation verifier bypass separation in practice? |
+| Credential ecosystem | Can verifiers pool presentations, or can the issuer and verifier join logs? Review [linkability](linkability.md), including status traffic. |
