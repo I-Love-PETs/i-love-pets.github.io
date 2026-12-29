@@ -200,6 +200,7 @@ nav:
           - OpenDP: tool-reviews/opendp.md
           - Microsoft SEAL: tool-reviews/microsoft-seal.md
           - Confidential Computing Platform: tool-reviews/confidential-computing-platform.md
+          - Longfellow ZK: tool-reviews/longfellow-zk.md
   - Open problems:
       - Overview: fix-my-itch/index.md
       - Good First Research Problems: fix-my-itch/good-first-research-problems.md
