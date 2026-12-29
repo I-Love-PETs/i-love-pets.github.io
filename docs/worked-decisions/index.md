@@ -47,7 +47,7 @@ This site distinguishes how strongly a claim is supported. Worked decisions are,
 
 When you adapt one of these decisions, your first job is to upgrade the evidence level of the figures that actually drive your choice.
 
-## The Six Worked Decisions
+## The Seven Worked Decisions
 
 | Decision | Core tension | Where it usually lands |
 | --- | --- | --- |
@@ -57,6 +57,7 @@ When you adapt one of these decisions, your first job is to upgrade the evidence
 | [Synthetic dataset release](synthetic-dataset-release.md) | Publish a usable stand-in for a sensitive dataset | DP synthetic data with memorization tests, or query access if a release is not truly required |
 | [Private model inference](private-model-inference.md) | Serve a model without seeing client inputs | TEE confidential inference for general models; HE only for narrow, latency-tolerant scoring |
 | [Public-sector statistics release](public-sector-statistics-release.md) | Publish population statistics without re-identifying residents | Centralized DP with an explicit privacy unit and budget, with any suppression based on DP outputs or an accounted selection rule |
+| [Online age verification](online-age-verification.md) | Verify a threshold without disclosing identity or enabling credential tracking | Issuer-signed predicate with a compatible ZK presentation; explicit fallback and issuer-trust review |
 
 ## Choose The Closest Worked Decision
 
@@ -68,6 +69,7 @@ When you adapt one of these decisions, your first job is to upgrade the evidence
 | A dataset needs broad external use | [Synthetic dataset release](synthetic-dataset-release.md) | Whether users truly need row-shaped data |
 | A service should not see inference inputs | [Private model inference](private-model-inference.md) | Latency, model operators, key ownership, and output leakage |
 | A public body publishes statistics | [Public-sector statistics release](public-sector-statistics-release.md) | Legitimacy, accessibility, and small-cell policy |
+| A site needs an age-threshold decision | [Online age verification](online-age-verification.md) | Issuer trust, presentation correlation, device support and accessibility |
 
 ## Before You Commit
 
