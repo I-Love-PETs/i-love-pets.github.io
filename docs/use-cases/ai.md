@@ -50,7 +50,7 @@ These sketches assume the model or retrieval host is a potential observer and th
 - Which AI artifact is protected?
 - Who can see prompts, retrieved context, logs, and outputs?
 - Are memorization, extraction, and membership inference tested?
-- Can users verify attestation if TEEs are used?
+- If TEEs are used, can senders verify fresh attestation and the [connection to the approved runtime](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding) before sending sensitive data?
 - Do outputs include provenance and policy checks?
 - Is the model release path controlled?
 

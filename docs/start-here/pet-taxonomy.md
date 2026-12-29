@@ -72,7 +72,7 @@ Use this taxonomy to understand PET families. Use [PET Compass](../pet-compass/i
 
 **Strengths:** General-purpose computation, practical performance, and useful deployment patterns for confidential computing.
 
-**Weaknesses:** Hardware trust, side channels, supply-chain concerns, and attestation usability.
+**Weaknesses:** Hardware trust, side channels, supply-chain concerns, and [attestation and endpoint-binding risks](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding).
 
 **Common misconception:** A TEE is not a complete security boundary by itself. Code, configuration, inputs, outputs, and side channels still matter.
 

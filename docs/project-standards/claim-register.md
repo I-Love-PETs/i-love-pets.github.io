@@ -5,7 +5,7 @@ This register tracks claims that should be sourced, measured, narrowed, or softe
 !!! info "Review status"
     Last reviewed: 2026-09-18
     Evidence level: Expert judgment
-    Snapshot scope: Decision-support backlog reviewed for v1.0. Unresolved measurements remain explicit; framework readiness does not turn illustrative guidance into evidence.
+    Snapshot scope: Decision-support backlog reviewed for v1.0. Unresolved measurements remain explicit. Framework readiness does not turn illustrative guidance into evidence. Remote attestation claim reviewed 2026-12-17.
 
 ## Status Convention
 
@@ -18,12 +18,13 @@ Status is re-evaluated on each editorial pass and dated on change.
 
 ## Highest Priority Claims
 
-| Claim area | Current risk | Needed evidence | Target level | Current state | Status | Note (2026-09-18) |
+| Claim area | Current risk | Needed evidence | Target level | Current state | Status | Note (2026-09-18 unless otherwise dated) |
 | --- | --- | --- | --- | --- | --- | --- |
 | HE inference cost | Qualitative cost claims become stale quickly | Benchmarks by model family, latency, throughput, ciphertext size, and hardware, with source-quality labels | Measured | Needs evidence | **Unresolved** | No cross-model latency benchmark is cited here. The benchmark exercises list what to measure. They provide no HE performance results, so estimates for a workload still need evidence. |
 | MPC deployment cost | "Medium-to-high" is too vague for buyers | Named deployments or benchmarked analytics workloads with parties, rounds, bandwidth, and operational effort | Measured or deployment-backed | Needs evidence | **Unresolved** | Boston MPC provides recurring civic-deployment evidence, but not a general cost model. Deployment pages now distinguish recurring production from proposed use cases. |
 | DP utility impact | Utility loss depends heavily on task, privacy unit, and budget | Task-specific examples with epsilon, delta, utility metrics, release cadence, and independent analysis where available | Measured | Too broad | **Unresolved** | The Census deep dive documents historical production and studies of specific demonstration releases. Results for other products or workloads need separate evidence. |
 | TEE side-channel risk | Risk varies by hardware, workload, and mitigation | Literature-backed threat summaries and deployment mitigation checklists | Literature-backed | Usable with caveat | **Resolved** | Foreshadow (2018) applies to SGX. The [side-channel guidance](../threat-models/side-channels.md) now also cites WireTap, Battering RAM, and TEE.fail for physical-access findings on tested SGX, TDX, and SEV-SNP configurations. Those findings support a scoped warning. Evaluate the specific hardware and deployment before relying on attestation. |
+| TEE remote attestation and session binding | Verified evidence can be accepted for an unintended endpoint if the integration is flawed | Scoped protocol analysis, published advisories, and endpoint/freshness and failure tests on the chosen workload | Literature-backed or deployment-backed | Usable with caveat | **Resolved** | Reviewed 2026-12-17: [attestation guidance](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding) cites RFC 9334, the author's Internet-Draft and confirmed CVEs (CVE-2026-33697, CVE-2026-108265). The guidance defines a conservative preference for post-handshake attestation and requires separate endpoint verification and data-release checks. Real implementation test results remain open. |
 | Synthetic data privacy | "Synthetic" is often mistaken for anonymous | Memorization and membership-inference audits for release workflows | Measured | Needs evidence | **Unresolved** | No single production audit standard exists. Benchmark examples now explicitly label synthetic-data values Unsourced / illustrative. |
 | Clean room privacy | Governance claims can be confused with PET guarantees | Examples of output leakage, query controls, policy enforcement, and independent evaluations | Deployment-backed | Too broad | **Unresolved** | Ads Data Hub deep dive now labels source quality as primary/official vendor documentation; no public independent re-identification evaluation found. |
 | Federated learning leakage | "Data stays local" can mislead readers | Gradient leakage examples, secure aggregation limits, DP mitigation evidence, and deployment-specific privacy tests | Literature-backed or measured | Usable with caveat | **Resolved** | Gradient leakage literature is well-established; EXAM and Japanese bank deep dives now explicitly separate raw-data locality from full privacy proof. |

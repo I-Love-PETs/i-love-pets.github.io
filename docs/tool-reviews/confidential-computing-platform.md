@@ -7,7 +7,7 @@
 
     Source quality: Primary / official; Independent analysis
 
-    Snapshot scope: Existing review and its cited sources, not a fresh product evaluation. Metadata formatted on 2026-09-16; recheck versions, capabilities, and workload fit before use.
+    Snapshot scope: Existing review and its cited sources, not a fresh product evaluation. Metadata formatted on 2026-09-16. Key-release and TLS-boundary guidance reviewed against KMS documentation on 2026-12-17. Recheck versions, capabilities, and workload fit before use.
 
 > Worked example applying the [tool evaluation framework](../contributing/tool-evaluation-framework.md) and [tool review template](../contributing/tool-template.md). Reviewed 2026-06-10. Not an endorsement.
 
@@ -30,6 +30,8 @@ This is the substrate for the [confidential inference](../pet-patterns/confident
 ## Protected Assets
 
 The protected assets are the **plaintext data and code inside the enclave** — and, critically, **secrets released only to a verified enclave**. The headline mechanism: a [TEE](../fix-my-itch/tees.md) lets you process data *in the clear* (unlike HE/MPC) while keeping it out of reach of the parent instance OS and its administrator. Via KMS attestation, decryption keys can be made releasable **only** to an enclave whose measurements match a policy, so even the parent-instance administrator cannot decrypt the data themselves ([Using cryptographic attestation with AWS KMS](https://docs.aws.amazon.com/enclaves/latest/user/kms.html)).
+
+AWS KMS attestation-gated decryption is a recipient-key release mechanism. With the `Recipient` attestation document, [KMS Decrypt](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html) returns the decrypted contents encrypted to the public key in that document. Protect the matching private key inside the enclave and enforce the recipient and measurement policy. This does not by itself authenticate a separate remote client-to-enclave TLS connection. If the application sends plaintext prompts or inputs over TLS, follow the [remote attestation and channel-binding guidance](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding) for that connection. The early-attestation CVEs discussed there concern specific attested TLS implementations. This KMS workflow alone establishes neither that Nitro uses those protocols nor that an application built on it is immune. *(Evidence: Literature-backed. Source quality: Primary / official AWS API documentation. Reviewed 2026-12-17. Scope: documented KMS behavior and its application boundary.)*
 
 ## Threat Model Support
 
@@ -69,12 +71,12 @@ The defensible claim is **hardware-isolated, attested execution that excludes th
 
 ## First Benchmark To Run
 
-Per the framework's TEE row: **attestation verification, log review, side-channel assumptions, and failure behavior.**
+Per the framework's TEE row: **attestation and recipient binding, log review, side-channel assumptions, and failure behavior.**
 
 1. Build a minimal enclave image; record the PCR0/PCR1/PCR2 measurements emitted by `nitro-cli build-enclave`.
-2. Write a KMS key policy gated on those PCRs (plus PCR3/PCR8 for IAM-role/signing-cert binding) and confirm `kms-decrypt` **succeeds inside the attested enclave and fails from the parent instance**. That asymmetry is the core security property — prove it, do not assume it.
+2. Write a KMS key policy gated on those PCRs (plus PCR3/PCR8 for IAM-role/signing-cert binding) and confirm decryption authorized for the attested recipient yields plaintext only inside the enclave. A request without acceptable recipient evidence must fail, and the parent must be unable to decrypt a relayed `CiphertextForRecipient` response. Test an unapproved recipient and the absence of alternate plaintext-release permissions.
 3. Review what the parent instance and enclave **log**; confirm no plaintext or secret leaks through logs/support paths into the untrusted parent.
-4. Validate failure behaviour: what happens on attestation mismatch, on a debug-mode enclave (PCRs become all-zero — confirm your policy rejects it), and on `vsock` errors.
+4. Validate failure behavior on attestation mismatch, a debug-mode enclave (confirm the all-zero PCRs are rejected), and `vsock` errors. If using attested TLS for inputs, run the applicable [runtime attestation tests](../benchmarks/privacy.md#runtime-attestation-tests).
 5. State your side-channel assumption explicitly and, for any secret-dependent branch, confirm constant-time handling.
 
 ## Operational Notes
@@ -91,7 +93,8 @@ Per the framework's TEE row: **attestation verification, log review, side-channe
 - Believing a TEE removes all trust assumptions — it **moves** trust to AWS/Nitro rather than eliminating it.
 - Assuming the platform handles application-level timing side channels; it does not.
 - Shipping a debug-mode enclave (all-zero PCRs) against a production policy.
-- Leaking plaintext or secrets through the parent instance's logs or the `vsock` boundary.
+- Leaking plaintext or secrets through the parent instance's logs, a plaintext TLS terminator, or the `vsock` boundary.
+- Treating KMS recipient binding as proof that a separate client connection terminates in the enclave.
 - Forgetting that a new enclave image's changed PCRs will silently break attestation-gated key access on the next deploy.
 
 ## Review Verdict

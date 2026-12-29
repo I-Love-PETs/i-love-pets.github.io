@@ -6,10 +6,14 @@ description: "Explore the v1.1 contributor on-ramp, v1.0 decision framework, rel
 
 !!! info "Release status"
     Status: v1.1 Open to Contributors; v1.0 decision framework retained.
-    Last updated: 2026-12-10
+    Last updated: 2026-12-17
     Scope: contributor on-ramp, GitHub discoverability, shipped milestones, and explicit evidence follow-ups.
 
 This page tracks what each site version is meant to change. It is not a changelog for every line edit; it is the editorial map readers and contributors can use to understand the maturity of the guide.
+
+## v1.1.3 — Remote attestation and channel binding
+
+This documentation patch addresses [issue #67](https://github.com/I-Love-PETs/i-love-pets.github.io/issues/67). The guide clarifies the risks of early attestation and requires an attested receiving endpoint and current verification before sensitive data or keys are released. It adds [source-backed guidance](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding), consistent privacy assumptions for confidential inference and RAG, and [verification test cases](../benchmarks/privacy.md#runtime-attestation-tests). The security properties of specific deployments still require evaluation.
 
 ## v1.1 — Open to Contributors
 

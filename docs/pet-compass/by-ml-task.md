@@ -63,7 +63,7 @@ Use **TEE-based confidential inference** when:
 
 - the model is too complex for practical HE;
 - latency matters;
-- hardware trust and remote attestation are acceptable;
+- hardware trust is acceptable and the client verifies [attestation and the protected connection](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding);
 - plaintext exists only inside the confidential runtime.
 
 Avoid both if the output itself is sensitive and no output policy exists. The prediction can leak attributes even when inputs are protected.
@@ -74,8 +74,8 @@ Avoid both if the output itself is sensitive and no output policy exists. The pr
 | Alternative PETs | Client-side inference, standard hosted inference with governance, MPC for multi-party scoring. |
 | Why | The sensitive artifact is the inference input, model interaction, or runtime plaintext. |
 | Tradeoffs | HE has strong input confidentiality but limited model fit; TEEs are practical but add hardware trust. |
-| Failure modes | Unsupported operators, attestation gaps, plaintext logs, prediction leakage, key mishandling. |
-| Operational considerations | Key ownership, attestation verification, model update process, p95 latency, output controls. |
+| Failure modes | Unsupported operators, stale or misbound attestation, plaintext logs, prediction leakage, key mishandling. |
+| Operational considerations | Key ownership, attestation and endpoint verification, model update process, p95 latency, output controls. |
 
 ## Private RAG
 
@@ -153,7 +153,7 @@ Recommendation changes when:
 
 - the customer also needs the provider not to learn outputs;
 - the model architecture cannot be made HE-friendly;
-- attestation cannot be integrated into the customer's workflow;
+- attestation and endpoint verification cannot be enforced before the customer sends inputs;
 - the input sensitivity is low enough that standard hosted inference plus contractual controls is sufficient.
 
 ## Checklist

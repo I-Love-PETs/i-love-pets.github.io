@@ -82,7 +82,7 @@ Avoid this when the workload is arbitrary modern ML and nobody has checked suppo
 
 Use this when general-purpose confidential computation is needed and hardware trust is acceptable.
 
-Avoid this when the design cannot explain attestation, side-channel assumptions, log handling, and what happens after the TEE emits an output.
+Avoid this when the design cannot explain [attestation and the protected connection to the approved runtime](../pet-patterns/confidential-inference.md#remote-attestation-and-channel-binding), side-channel assumptions, log handling, and what happens after the TEE emits an output.
 
 | Field | Guidance |
 | --- | --- |
@@ -90,8 +90,8 @@ Avoid this when the design cannot explain attestation, side-channel assumptions,
 | Alternative PETs | HE/MPC if the operator or hardware vendor is in scope; governed centralization if trust is acceptable. |
 | Why | The adversary is an infrastructure operator or platform layer outside the confidential runtime. |
 | Tradeoffs | Practical performance and workload breadth in exchange for hardware, firmware, attestation, and side-channel assumptions. |
-| Failure modes | Unverified attestation, plaintext logs, vulnerable images, output leakage, side channels. |
-| Operational considerations | Enclave image review, attestation verification, patching, support access, telemetry policy. |
+| Failure modes | Unverified or misbound attestation, plaintext outside the runtime, vulnerable images, output leakage, side channels. |
+| Operational considerations | Enclave image review, attestation and endpoint-binding tests, patching, support access, telemetry policy. |
 
 ### Synthetic data
 
