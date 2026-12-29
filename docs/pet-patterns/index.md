@@ -21,6 +21,7 @@ Patterns are reusable designs, not recipes. Each one states when to use it, when
 | General-purpose protected inference | [Confidential inference](confidential-inference.md) | [Confidential RAG](../pet-architectures/confidential-rag.md) | [TEE research](../fix-my-itch/tees.md) |
 | Retrieval across sensitive corpora | [Federated RAG](federated-rag.md) | [Confidential RAG](../pet-architectures/confidential-rag.md) | [PET composition](../fix-my-itch/pet-composition.md) |
 | Fine-tuning on sensitive data | [Private LLM fine-tuning](private-llm-finetuning.md) | [FL + differential privacy](../pet-architectures/fl-differential-privacy.md) | [DP research](../fix-my-itch/differential-privacy.md) |
+| Reveal only necessary authenticated claims | [Selective-disclosure credentials](selective-disclosure-credentials.md) | Agree issuer trust and presentation profile | [Claim register](../project-standards/claim-register.md) |
 
 ## Use A Pattern When
 
