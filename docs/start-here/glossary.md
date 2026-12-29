@@ -86,7 +86,49 @@ A point where control, visibility, or assumptions change. Examples: site to coor
 
 ## Zero-knowledge proof
 
-A proof that a statement is true without revealing the private witness. ZKPs prove statements; they do not decide whether the statement is the right policy.
+A protocol that convinces a verifier of a statement while hiding the private witness beyond what the statement and public inputs reveal, under the proof system's security model. Completeness concerns honest proofs being accepted; soundness concerns false statements being rejected; zero knowledge concerns witness privacy. Succinctness is a separate property. A proof cannot establish that the chosen policy is appropriate.
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [ZKProof Community Reference v0.3](https://docs.zkproof.org/reference.pdf), 17 July 2022, Draft; definitions and construction paradigms.)*
+
+## Selective disclosure
+
+Revealing a chosen subset of authenticated credential attributes. Hiding fields does not automatically prevent two presentations from being linked. See [unlinkability](#unlinkability).
+
+## Verifiable credential
+
+An issuer's claims packaged so a verifier can check their integrity and origin using the selected securing mechanism. Cryptographic verification does not establish that the claims were true when issued or remain true now.
+
+## Issuer holder verifier { #issuer-holder-verifier }
+
+The issuer makes claims; the holder stores credentials and presents evidence; the verifier checks that evidence for a purpose. A holder need not be the person described by the credential. Decide separately which issuers are authorized for each claim.
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [VC Data Model 2.0](https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/), Final, W3C Recommendation, 15 May 2025, ecosystem and trust model. This vocabulary does not imply every credential format uses that data model.)*
+
+## Holder binding
+
+Evidence that a presenter controls a secret or key associated with a credential. It helps resist copying when the protocol binds the proof to the current request; it does not prove who is physically using the device or prevent willing lending.
+
+## Unlinkability
+
+A scoped claim that an adversary cannot correlate presentations through specified protocol artifacts. State whether it covers repeated presentations, colluding verifiers, or issuer–verifier collusion. It also requires that disclosed values and surrounding metadata do not identify the holder. A fresh challenge alone does not make a reused credential unlinkable.
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [RFC 9901 §§9.5, 10.1](https://www.rfc-editor.org/rfc/rfc9901.html), Final, Proposed Standard, November 2025; key binding and distinct unlinkability threats.)*
+
+## Revocation status list { #revocation-status-list }
+
+A published collection of credential states from which a verifier obtains status information. Fetching a shared list can reduce per-credential callbacks, but a disclosed list index or distinctive retrieval timing can still enable correlation. State list size, distribution, caching and freshness rules.
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [Bitstring Status List 1.0](https://www.w3.org/TR/2025/REC-vc-bitstring-status-list-20250515/), Final, 15 May 2025, privacy considerations.)*
+
+## Predicate proof
+
+Evidence that a condition on hidden data holds, such as an age threshold, without disclosing that data. Revealing an issuer-signed Boolean is a different route to minimal disclosure; it need not involve evaluating a hidden birth date at presentation time.
+
+## Trusted setup
+
+A parameter-generation phase whose security depends on specified participants behaving correctly or destroying secret material. State whose trust is required and what breaks if it fails. A transparent proof system avoids that setup assumption; it still needs reviewed parameters, circuits, randomness and implementations.
+
+*(Evidence: Literature-backed. Source quality: Primary / official. [ZKProof Community Reference v0.3](https://docs.zkproof.org/reference.pdf), 17 July 2022, Draft; setup and application terminology.)*
 
 ## Private inference
 
